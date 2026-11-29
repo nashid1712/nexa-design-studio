@@ -1,0 +1,71 @@
+{{> head}}
+<body class="admin-page">
+  <div class="admin-layout">
+    {{> admin-nav}}
+    <main class="admin-main">
+      <header class="admin-topbar"><div><p class="eyebrow text-muted">PUBLIC SITE CONTENT</p><h1>Studio settings</h1></div></header>
+      {{> alerts}}
+      <section class="admin-panel settings-panel account-information-panel">
+        <div class="panel-heading"><div><p class="eyebrow text-muted">YOUR ADMIN ACCOUNT</p><h2>Account information</h2></div></div>
+        <div class="account-information">
+          <div><span>Username</span><strong>{{adminAccount.username}}</strong></div>
+          <div><span>Email address</span><strong>{{adminAccount.email}}</strong></div>
+        </div>
+      </section>
+      <section class="admin-panel settings-panel username-settings-panel">
+        <div class="panel-heading"><div><p class="eyebrow text-muted">ACCOUNT DETAILS</p><h2>Change username</h2></div></div>
+        <p class="settings-intro">Update the username you use to access the studio dashboard.</p>
+        <form method="post" action="/admin/settings/username" class="admin-form settings-form username-change-form">
+          <input type="hidden" name="_csrf" value="{{csrfToken}}">
+          <label for="currentUsername">Current username</label>
+          <input id="currentUsername" name="currentUsername" type="text" autocomplete="username" required maxlength="254" value="{{adminAccount.username}}">
+          <label for="newUsername">New username</label>
+          <input id="newUsername" name="newUsername" type="text" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._-]+" aria-describedby="newUsernameHelp">
+          <p id="newUsernameHelp" class="field-help">3–30 characters: letters, numbers, periods, underscores, or hyphens.</p>
+          <label for="confirmNewUsername">Confirm new username</label>
+          <input id="confirmNewUsername" name="confirmNewUsername" type="text" autocomplete="off" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._-]+">
+          <button type="submit" class="btn btn-yellow">Save username changes <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+      <section class="admin-panel settings-panel">
+        <div class="panel-heading"><div><p class="eyebrow text-muted">YOUR STUDIO DETAILS</p><h2>Keep it current</h2></div></div>
+        <p class="settings-intro">These details appear across your public website. Saving changes publishes them immediately.</p>
+        <form method="post" action="/admin/settings" class="admin-form settings-form">
+          <input type="hidden" name="_csrf" value="{{csrfToken}}">
+          <label for="studioEmail">Contact email</label><input id="studioEmail" name="email" type="email" maxlength="254" value="{{settings.email}}" placeholder="hello@example.com">
+          <label for="studioLocation">Location</label><input id="studioLocation" name="location" type="text" maxlength="120" value="{{settings.location}}" placeholder="City, Country">
+          <label for="studioInstagram">Instagram username</label><div class="input-prefix"><span>@</span><input id="studioInstagram" name="instagram" type="text" maxlength="80" value="{{settings.instagram}}" placeholder="nexa.design_studio"></div>
+          <label for="studioTagline">Studio tagline</label><input id="studioTagline" name="tagline" type="text" required minlength="2" maxlength="120" value="{{settings.tagline}}">
+          <button type="submit" class="btn btn-yellow">Save studio details <span>↗</span></button>
+        </form>
+      </section>
+      <section class="admin-panel settings-panel password-settings-panel">
+        <div class="panel-heading"><div><p class="eyebrow text-muted">ACCOUNT SECURITY</p><h2>Change admin password</h2></div></div>
+        <p class="settings-intro">Update the password you use to access the studio dashboard.</p>
+        <form method="post" action="/admin/settings/password" class="admin-form settings-form password-change-form">
+          <input type="hidden" name="_csrf" value="{{csrfToken}}">
+          <label for="currentPassword">Current password</label>
+          <div class="password-input-wrap">
+            <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required maxlength="200" data-password-field>
+            <button type="button" class="password-toggle" data-password-toggle="currentPassword" aria-label="Show current password" aria-pressed="false">Show</button>
+          </div>
+          <label for="newPassword">New password</label>
+          <div class="password-input-wrap">
+            <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="72" aria-describedby="newPasswordHelp" data-password-field>
+            <button type="button" class="password-toggle" data-password-toggle="newPassword" aria-label="Show new password" aria-pressed="false">Show</button>
+          </div>
+          <p id="newPasswordHelp" class="field-help">Use at least 8 characters. Passwords are securely hashed before saving.</p>
+          <label for="confirmNewPassword">Confirm new password</label>
+          <div class="password-input-wrap">
+            <input id="confirmNewPassword" name="confirmNewPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="72" data-password-field>
+            <button type="button" class="password-toggle" data-password-toggle="confirmNewPassword" aria-label="Show confirm new password" aria-pressed="false">Show</button>
+          </div>
+          <button type="submit" class="btn btn-yellow">Save password changes <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <a class="footer-logo" href="/" aria-label="NEXA Design Studio home">
+        <img src="/images/nexa-logo.png" alt="NEXA Design Studio official logo">
+      </a>
+      <div>
+        <p class="eyebrow text-yellow mb-2">DREAM. DESIGN. INSPIRE.</p>
+        <p class="footer-callout">Good design makes<br>people <span>feel something.</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="/#work">Selected work</a>
+        <a href="/about">Our studio</a>
+        <a href="/contact">Get in touch</a>
+        {{#if siteSettings.email}}<a href="mailto:{{siteSettings.email}}">{{siteSettings.email}}</a>{{/if}}
+        <a href="https://www.instagram.com/{{siteSettings.instagram}}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{year}} NEXA DESIGN STUDIO</span>
+      <span>{{#if siteSettings.tagline}}{{siteSettings.tagline}}{{else}}DREAM · DESIGN · INSPIRE{{/if}}</span>
+      <a href="/admin/login">Studio access</a>
+    </div>
+  </div>
+</footer>

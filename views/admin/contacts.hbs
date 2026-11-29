@@ -1,0 +1,35 @@
+{{> head}}
+<body class="admin-page">
+  <div class="admin-layout">
+    {{> admin-nav}}
+    <main class="admin-main">
+      <header class="admin-topbar"><div><p class="eyebrow text-muted">FROM THE CONTACT FORM</p><h1>Enquiries</h1></div></header>
+      {{> alerts}}
+      <section class="admin-panel">
+        <form method="get" action="/admin/contacts" class="admin-filters contact-filter">
+          <label for="messageStatus" class="visually-hidden">Filter by status</label>
+          <select id="messageStatus" name="status"><option value="">All messages</option><option value="new" {{#if (eq selectedStatus 'new')}}selected{{/if}}>New</option><option value="read" {{#if (eq selectedStatus 'read')}}selected{{/if}}>Read</option><option value="archived" {{#if (eq selectedStatus 'archived')}}selected{{/if}}>Archived</option></select>
+          <button class="btn btn-dark" type="submit">Filter</button>
+        </form>
+        {{#if contacts.length}}
+          <div class="message-list full-message-list">
+            {{#each contacts}}
+              <article class="inbox-message">
+                <div class="inbox-message-head"><div><h2>{{name}}</h2><a href="mailto:{{email}}">{{email}}</a></div><span class="status-pill status-{{status}}">{{status}}</span></div>
+                <div class="inbox-message-meta"><span>{{service}}</span><span>{{formatDate createdAt}}</span></div>
+                <p class="inbox-message-body">{{message}}</p>
+                <div class="inbox-actions">
+                  <form method="post" action="/admin/contacts/{{_id}}/status" class="inline-form"><input type="hidden" name="_csrf" value="{{../csrfToken}}"><label class="visually-hidden" for="status-{{_id}}">Update status for {{name}}</label><select id="status-{{_id}}" name="status"><option value="new" {{#if (eq status 'new')}}selected{{/if}}>New</option><option value="read" {{#if (eq status 'read')}}selected{{/if}}>Read</option><option value="archived" {{#if (eq status 'archived')}}selected{{/if}}>Archived</option></select><button class="btn btn-outline-dark btn-sm" type="submit">Update status</button></form>
+                  <form method="post" action="/admin/contacts/{{_id}}/delete" data-confirm="Permanently delete this enquiry?"><input type="hidden" name="_csrf" value="{{../csrfToken}}"><button class="btn btn-link text-danger btn-sm" type="submit">Delete</button></form>
+                </div>
+              </article>
+            {{/each}}
+          </div>
+        {{else}}<div class="admin-empty"><h2>No messages here</h2><p>Enquiries from your contact form will appear in this space.</p></div>{{/if}}
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

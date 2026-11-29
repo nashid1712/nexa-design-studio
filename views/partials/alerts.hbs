@@ -1,0 +1,8 @@
+{{#if flash}}
+  <div class="container flash-wrap">
+    <div class="alert {{#if (eq flash.type 'success')}}alert-success{{else}}alert-warning{{/if}} alert-dismissible fade show" role="status">
+      {{flash.message}}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  </div>
+{{/if}}

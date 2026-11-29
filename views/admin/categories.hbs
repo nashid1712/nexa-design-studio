@@ -1,0 +1,35 @@
+{{> head}}
+<body class="admin-page">
+  <div class="admin-layout">
+    {{> admin-nav}}
+    <main class="admin-main">
+      <header class="admin-topbar"><div><p class="eyebrow text-muted">ORGANIZE YOUR WORK</p><h1>Categories</h1></div></header>
+      {{> alerts}}
+      <div class="admin-columns category-columns">
+        <section class="admin-panel">
+          <div class="panel-heading"><div><p class="eyebrow text-muted">COLLECTIONS</p><h2>Your categories</h2></div></div>
+          {{#if categories.length}}
+            <div class="category-list">
+              {{#each categories}}
+                <div class="category-row"><span><strong>{{name}}</strong><small>/{{slug}}</small></span><form method="post" action="/admin/categories/{{_id}}/delete" data-confirm="Remove this category? It cannot be removed while it contains designs."><input type="hidden" name="_csrf" value="{{../csrfToken}}"><button type="submit" class="btn btn-link text-danger btn-sm">Remove</button></form></div>
+              {{/each}}
+            </div>
+          {{else}}<p class="admin-empty">No categories yet.</p>{{/if}}
+        </section>
+        <section class="admin-panel">
+          <p class="eyebrow text-muted">CREATE A COLLECTION</p><h2 class="panel-title">New category</h2>
+          <form method="post" action="/admin/categories" class="admin-form">
+            <input type="hidden" name="_csrf" value="{{csrfToken}}">
+            <label for="categoryName">Category name</label>
+            <input id="categoryName" name="name" type="text" required minlength="2" maxlength="60" placeholder="e.g. Brand identities">
+            <p class="field-help">A clean URL is created automatically. New categories immediately appear in public portfolio filters.</p>
+            <button type="submit" class="btn btn-yellow">Create category <span>↗</span></button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>
